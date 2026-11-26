@@ -4,15 +4,14 @@ import backend.Classes.Itens.KitDeComponentes;
 import backend.Classes.Itens.Notebook;
 import backend.Classes.Itens.Projetor;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Controlador {
     static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        String leituraCaminhoAcervo = "Dados/acervo - acervo.csv";
         // Cadastrar
         while (true) {
 
@@ -31,8 +30,6 @@ public class Controlador {
                     ArrayList<KitDeComponentes> produtoKitComponentes = new ArrayList<>();
                     ArrayList<Notebook> produtoNotebooks = new ArrayList<>();
                     ArrayList<Projetor> produtoProjetor = new ArrayList<>();
-
-                    String leituraCaminhoAcervo = "Dados/acervo - acervo.csv";
                     //leitura do csv
                     try (BufferedReader leituraBancoDadosAcervo = new BufferedReader(new FileReader(leituraCaminhoAcervo))) {
                         String linha;
@@ -51,14 +48,23 @@ public class Controlador {
                                 if (arrayAcervo[0] == "Projetor") {
                                     Projetor projetor = new Projetor(arrayAcervo[1], arrayAcervo[2]);
                                     produtoProjetor.add(projetor);
-
                                 }
                             }
                         }
                     } catch (IOException e) {
                         System.err.println("Erro ao ler o arquivo: " + e.getMessage());
                     }
+                } else if (opcao == 2) {
+                    try (BufferedWriter bw = new BufferedWriter(new FileWriter(leituraCaminhoAcervo, true))) {
+                        String novoItem = "Notebook;PAT1005;Notebook positivo R15M";
+
+                        bw.newLine(); // Pula para a próxima linha antes de escrever
+                        bw.write(novoItem);
+
+                    } catch (IOException e) {
+                        System.err.println("Erro ao escrever no arquivo: " + e.getMessage());
                 }
+            sc.close();
                 break;
             }
         }
