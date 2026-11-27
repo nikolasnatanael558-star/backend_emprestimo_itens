@@ -2,14 +2,16 @@ package backend.Classes.Itens;
 
 import backend.Classes.Pessoa;
 
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.Timer;
 
 public abstract class Produto {
-    private String nome;
-    private String patrimonio;
+    private String nome, patrimonio;
     private Pessoa pessoa;
-    private boolean foiemprestado=false;
-    private boolean aplicarMulta;
+    private boolean foiemprestado=false, aplicarMulta;
+    private int diasParaMulta;
+    LocalDateTime diaEmprestado, diaDevolvido;
 
     public Produto(String nome, String patrimonio, Pessoa pessoa, boolean foiemprestado, boolean aplicarMulta) {
         this.nome = nome;
@@ -24,10 +26,14 @@ public abstract class Produto {
         this.patrimonio = patrimonio;
     }
 
-    public void emprestarProduto(Pessoa pessoa){
+    public void produtoEmprestado(Pessoa pessoa){
+        this.pessoa = pessoa;
         this.foiemprestado = true;
+        diaEmprestado = LocalDateTime.now();
 
-
+    }
+    public void foiDevolvido(){
+        diaDevolvido = LocalDateTime.now();
     }
 
 }
