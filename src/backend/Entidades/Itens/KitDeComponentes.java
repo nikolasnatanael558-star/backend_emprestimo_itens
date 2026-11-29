@@ -10,4 +10,9 @@ public class KitDeComponentes extends Produto {
     public String getTipo() {
         return "Kit De Componentes";
     }
+
+    @Override
+    public long getTempoParaDevolucao() {
+        return 0;
+    }
 }

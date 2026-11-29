@@ -11,4 +11,9 @@ public class Projetor extends Produto {
     public String getTipo() {
         return "Projetor";
     }
+
+    @Override
+    public long getTempoParaDevolucao() {
+        return 0;
+    }
 }

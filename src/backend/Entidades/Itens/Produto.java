@@ -9,6 +9,7 @@ public abstract class Produto {
     public Produto(String nome, String patrimonio) {
         this.nome = nome;
         this.patrimonio = patrimonio;
+        this.estaDisponivel = true;
 
     }
 
@@ -20,7 +21,14 @@ public abstract class Produto {
 
     public abstract String getTipo();
 
+    public abstract long getTempoParaDevolucao();
 
+    public void marcarComoDisponivel(){
+        estaDisponivel = true;
+    }
+    public void marcarComoEmprestado(){
+        estaDisponivel = false;
+    }
 
     public String getNome() {
         return nome;

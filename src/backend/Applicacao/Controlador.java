@@ -12,12 +12,13 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Controlador {
-    static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException, DevolucaoInvalidaException {
         Scanner sc = new Scanner(System.in);
         ProdutoRepositorio acervo = new ProdutoRepositorio();
         PessoaRepositorio pessoa = new PessoaRepositorio();
-        ServicoEmprestimo emprestimo = new ServicoEmprestimo() {
-        };
+        ServicoEmprestimo emprestimo = new ServicoEmprestimo(){};
+        ArrayList<Emprestimo> listaEmprestimos = new ArrayList<>();
+
         ArrayList<Produto> produtosCarregados = acervo.carregarAcervo();
         ArrayList<Pessoa> pessoasCarregadas = pessoa.carregarPessoas();
         // Cadastrar
@@ -30,13 +31,16 @@ public class Controlador {
                     "\n2. Cadastrar Produto." +
                     "\n3. Cadastrar Emprestimo." +
                     "\n4. Registrar Devolução. " +
-                    "\n5. Sair.");
+                    "\n5. Listar Emprestimos em aberto."+
+                    "\n6. Sair.");
 
             byte opcao = sc.nextByte();
 
             if (opcao == 1){
                 for (Produto p: produtosCarregados) {
                     System.out.println("Tipo: "+p.getTipo()+" Patrimonio: "+p.getPatrimonio()+" Nome: "+ p.getNome());
+                    if (listaEmprestimos == null) continue;
+                    System.out.println("Esta disponivel: "+p.isEstaDisponivel());
                 }
             } else if (opcao == 2) {
                 System.out.print("Tipo: ");
@@ -48,24 +52,41 @@ public class Controlador {
                 String nome = sc.nextLine();
 
                 acervo.cadastrarProduto(tipo, patrimonio, nome);
-
-                //acervo.cadastrarProduto();
             } else if (opcao == 3) {
+                sc.nextLine();
                 System.out.print("Nome da Pessoa: ");
-                //String nomePessoa = sc.nextLine();
+                String nomePessoa = sc.nextLine();
                 System.out.print("Matricula: ");
-                //String matricula = sc.nextLine();
+                String matricula = sc.nextLine();
 
                 System.out.print("Nome do Produto: ");
-                //String nomeProduto = sc.nextLine();
+                String nomeProduto = sc.nextLine();
+                System.out.println("Escreva no formato: PAT-(numero)");
                 System.out.println("Patrimonio: ");
-                //String patrimonio = sc.nextLine();
-                String nomePessoa = "Ana Beatriz Souza";
-                String matricula = "202615029001";
-                String nomeProduto = "Acer Aspire 5";
-                String patrimonio = "PAT-1003";
+                String patrimonio = sc.nextLine();
 
-                emprestimo.criarEmprestimo(nomePessoa, matricula, nomeProduto, patrimonio);
+                listaEmprestimos.add(emprestimo.criarEmprestimo(nomePessoa, matricula, nomeProduto, patrimonio));
+            }
+
+            if (opcao == 4){
+                // Registrar Devolucao;
+                if (listaEmprestimos == null) continue;
+                sc.nextLine();
+                System.out.println("Matricula: ");
+                String matricula = sc.nextLine();
+                System.out.println("Escreva no formato: PAT-(numero)");
+                System.out.println("Patrimonio: ");
+                String patrimonio = sc.nextLine();
+
+                listaEmprestimos = emprestimo.registrarDevolucao(matricula,patrimonio,listaEmprestimos);
+                System.out.println("Produto devolvido.");
+            }
+
+            if (opcao == 5){
+                System.out.println("Produtos emprestados");
+                for (Emprestimo e: listaEmprestimos){
+                    System.out.println("Produto: "+e.getProduto().getNome()+" Emprestado para: "+e.getPessoa().getNome()+"No dia: "+e.getDiaEmprestado());
+                }
             }
         }
     }

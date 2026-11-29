@@ -39,13 +39,15 @@ public class PessoaRepositorio {
         return pessoas;
     }
 
-
     public Pessoa getPessoa(String nome, String matricula) throws IOException {
         ArrayList<Pessoa> pessoas = carregarPessoas();
-        for (Pessoa p: pessoas){
-            if (p.getNome().trim().toLowerCase().equals(nome.trim().toLowerCase()) && p.getMatricula().equals(matricula)) return p;
+        for (Pessoa p : pessoas) {
+            boolean mesmoNome = p.getNome().trim().equalsIgnoreCase(nome.trim());
+            boolean mesmaMatricula = p.getMatricula().trim().equalsIgnoreCase(matricula.trim());
+            if (mesmoNome && mesmaMatricula) {
+                return p;
+            }
         }
         return null;
     }
 }
-

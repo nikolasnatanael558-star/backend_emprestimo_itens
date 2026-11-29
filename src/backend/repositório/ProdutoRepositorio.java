@@ -49,13 +49,6 @@ public class ProdutoRepositorio implements ProdutosUso {
     @Override
     public void cadastrarProduto(String tipo, String patrimonio, String nome) {
         String leituraCaminhoAcervo = "Dados/acervo - acervo.csv";
-        if (tipo.trim().isEmpty() || patrimonio.trim().isEmpty() || nome.trim().isEmpty()){
-            System.out.println("Valor vazio");
-            return;
-        } else if (!tipo.toLowerCase().equals("notebook") || !tipo.toLowerCase().equals("projetor") || !tipo.toLowerCase().equals("kit  de componentes")) {
-            System.out.println("Valor do tipo Inválido");
-            return;
-        }
         ArrayList<Produto> produtos = carregarAcervo();
         for (Produto p: produtos) {
             if (patrimonio.equals(p.getPatrimonio())){
@@ -75,8 +68,10 @@ public class ProdutoRepositorio implements ProdutosUso {
 
     public Produto getProduto(String patrimonio){
         ArrayList<Produto> produtos = carregarAcervo();
-        for (Produto p:produtos){
-            if (p.getPatrimonio().toLowerCase().trim().equals(patrimonio.trim().toLowerCase())) return p;
+        for (Produto p : produtos) {
+            if (p.getPatrimonio() != null && p.getPatrimonio().trim().equalsIgnoreCase(patrimonio.trim())) {
+                return p;
+            }
         }
         return null;
     }
