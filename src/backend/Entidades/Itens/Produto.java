@@ -1,0 +1,49 @@
+package backend.Entidades.Itens;
+
+import backend.Entidades.Pessoa;
+
+public abstract class Produto {
+    private String tipo, nome, patrimonio;
+    private boolean estaDisponivel;
+
+    public Produto(String nome, String patrimonio) {
+        this.nome = nome;
+        this.patrimonio = patrimonio;
+
+    }
+
+    public Produto(String nome, String patrimonio, boolean estaDisponivel) {
+        this.nome = nome;
+        this.patrimonio = patrimonio;
+        this.estaDisponivel = estaDisponivel;
+    }
+
+    public abstract String getTipo();
+
+
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getPatrimonio() {
+        return patrimonio;
+    }
+
+    public void setPatrimonio(String patrimonio) {
+        this.patrimonio = patrimonio;
+    }
+
+    public boolean isEstaDisponivel() {
+        return estaDisponivel;
+    }
+
+    public void setEstaDisponivel(boolean estaDisponivel) {
+        this.estaDisponivel = estaDisponivel;
+    }
+
+}

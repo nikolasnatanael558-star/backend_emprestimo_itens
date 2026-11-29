@@ -1,0 +1,14 @@
+package backend.Entidades.Itens;
+
+public class Projetor extends Produto {
+    static int tempoDeValidade=2;
+
+    public Projetor(String nome, String patrimonio) {
+        super(nome, patrimonio);
+    }
+
+    @Override
+    public String getTipo() {
+        return "Projetor";
+    }
+}

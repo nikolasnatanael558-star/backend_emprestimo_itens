@@ -1,7 +1,4 @@
-package backend.Classes;
-
-import backend.Classes.Itens.Notebook;
-import backend.Classes.Itens.Produto;
+package backend.Entidades;
 
 import java.time.LocalDate;
 
