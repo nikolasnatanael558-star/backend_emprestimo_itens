@@ -5,14 +5,19 @@ import backend.Entidades.Pessoa;
 import java.time.LocalDateTime;
 
 public class Emprestimo {
-    private LocalDateTime diaEmprestado, diaDevolvido;
+    private LocalDateTime diaEmprestado, dataPrevistaDeDevolucao, diaDevolvido;
     private Pessoa pessoa;
     private Produto produto;
 
     public Emprestimo(Pessoa pessoa, Produto produto) {
         this.pessoa = pessoa;
         this.produto = produto;
+        diaEmprestado = LocalDateTime.now();
+        pessoa.setPegouEmprestado(true);
+        produto.setEstaDisponivel(false);
     }
+
+    public void pegarEmprestado(Pessoa pessoa, Produto produto){}
 
     public Pessoa getPessoa() {
         return pessoa;
@@ -31,7 +36,7 @@ public class Emprestimo {
 
     public void setProduto(Produto produto) {
         if (produto == null){
-            System.out.println("Produto não pode ser nula");
+            System.out.println("Produto não pode ser nulo");
         }
         this.produto = produto;
     }

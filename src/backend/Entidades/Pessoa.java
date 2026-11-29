@@ -5,12 +5,13 @@ import java.time.LocalDate;
 public class Pessoa{
     private String nome;
     private String matricula;
-    private boolean pegouEmprestado=false;
+    private boolean pegouEmprestado;
     private double valorMulta;
 
     public Pessoa(String matricula, String nome) {
         this.nome = nome;
         this.matricula = matricula;
+        this.pegouEmprestado = false;
     }
 
     @Override
@@ -38,9 +39,8 @@ public class Pessoa{
         this.matricula = matricula;
     }
 
-    public void setPegouEmprestado(){
+    public void setPegouEmprestado(boolean b){
         pegouEmprestado = true;
-        LocalDate dataEmprestado = LocalDate.now();
     }
 
     public void setPagarMulta(double valorMulta){

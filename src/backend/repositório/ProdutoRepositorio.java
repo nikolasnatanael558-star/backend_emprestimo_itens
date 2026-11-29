@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class ProdutoRepositorio implements ProdutosUso {
 
-    public ArrayList<Produto> carregarCSV() {
+    public ArrayList<Produto> carregarAcervo() {
         ArrayList<Produto> produtos = new ArrayList<>();
         String leituraCaminhoAcervo = "Dados/acervo - acervo.csv";
         //leitura do csv
@@ -47,16 +47,37 @@ public class ProdutoRepositorio implements ProdutosUso {
     }
 
     @Override
-    public void cadastrarProduto(String nome, String patrimonio, String item) {
+    public void cadastrarProduto(String tipo, String patrimonio, String nome) {
         String leituraCaminhoAcervo = "Dados/acervo - acervo.csv";
+        if (tipo.trim().isEmpty() || patrimonio.trim().isEmpty() || nome.trim().isEmpty()){
+            System.out.println("Valor vazio");
+            return;
+        } else if (!tipo.toLowerCase().equals("notebook") || !tipo.toLowerCase().equals("projetor") || !tipo.toLowerCase().equals("kit  de componentes")) {
+            System.out.println("Valor do tipo Inválido");
+            return;
+        }
+        ArrayList<Produto> produtos = carregarAcervo();
+        for (Produto p: produtos) {
+            if (patrimonio.equals(p.getPatrimonio())){
+                System.out.println("Valor Ja Existente.");
+            }
+        }
+
         // Cadastro de emprestimo
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(leituraCaminhoAcervo, true))) {
-            String novoItem = nome + ";" + patrimonio + ";" + item;
-
+            String novoItem = nome.trim() + ";" + patrimonio.trim() + ";" + nome.trim();
             bw.newLine(); // Pula a linha
             bw.write(novoItem);
         } catch (IOException e) {
             System.err.println("Erro ao escrever no arquivo: " + e.getMessage());
         }
+    }
+
+    public Produto getProduto(String patrimonio){
+        ArrayList<Produto> produtos = carregarAcervo();
+        for (Produto p:produtos){
+            if (p.getPatrimonio().toLowerCase().trim().equals(patrimonio.trim().toLowerCase())) return p;
+        }
+        return null;
     }
 }
