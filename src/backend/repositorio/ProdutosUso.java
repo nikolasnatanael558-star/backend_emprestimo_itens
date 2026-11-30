@@ -9,6 +9,8 @@ public interface ProdutosUso {
 
     public void cadastrarProduto(String nome, String patrimonio, String item);
 
+    Produto getProduto(String patrimonio);
+
 
     //public void deletarProduto();
 }

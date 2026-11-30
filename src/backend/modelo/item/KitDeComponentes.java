@@ -2,7 +2,7 @@ package backend.modelo.item;
 
 
 public class KitDeComponentes extends Produto {
-    private long tempoParaDevolucao = 15;
+    private final long TEMPOPARADEVOLUCAO = 15;
     public KitDeComponentes(String nome, String patrimonio) {
         super(nome, patrimonio);
     }
@@ -14,6 +14,6 @@ public class KitDeComponentes extends Produto {
 
     @Override
     public long getTempoParaDevolucao() {
-        return tempoParaDevolucao;
+        return TEMPOPARADEVOLUCAO;
     }
 }

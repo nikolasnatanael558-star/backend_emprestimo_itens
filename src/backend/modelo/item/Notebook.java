@@ -1,7 +1,7 @@
 package backend.modelo.item;
 
 public class Notebook extends Produto{
-    long tempoParaDevolucao = 7;
+    private final long TEMPOPARADELOVUCAO = 7;
     public Notebook(String nome, String patrimonio) {
         super(nome, patrimonio);
     }
@@ -11,6 +11,6 @@ public class Notebook extends Produto{
 
     @Override
     public long getTempoParaDevolucao() {
-        return tempoParaDevolucao;
+        return TEMPOPARADELOVUCAO;
     }
 }

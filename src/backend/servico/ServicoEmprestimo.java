@@ -6,19 +6,32 @@ import backend.modelo.item.Produto;
 import backend.modelo.Pessoa;
 import backend.repositorio.PessoaRepositorio;
 import backend.repositorio.ProdutoRepositorio;
+import backend.repositorio.ProdutosUso;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 
-public class ServicoEmprestimo implements servico {
-    // baseado nos emprestimos
+public class ServicoEmprestimo {
+    private ProdutosUso produtoRepositorio;
+    private PessoaRepositorio pessoaRepositorio;
+    private List<Emprestimo> emprestimos;
+
+    public ServicoEmprestimo(
+            ProdutosUso produtoRepositorio,
+            PessoaRepositorio pessoaRepositorio,
+            List<Emprestimo> emprestimos) {
+        this.produtoRepositorio = produtoRepositorio;
+        this.pessoaRepositorio = pessoaRepositorio;
+        this.emprestimos = emprestimos;
+    }
 
 
     public Emprestimo criarEmprestimo(String nomePessoa, String matricula, String nomeProduto, String patrimonio) throws IOException {
-        PessoaRepositorio pessoaRepositorio = new PessoaRepositorio();
-        ProdutoRepositorio produtoRepositorio = new ProdutoRepositorio();
+        pessoaRepositorio = new PessoaRepositorio();
+        produtoRepositorio = new ProdutoRepositorio();
         Emprestimo emprestado;
 
         if ((nomePessoa == null || matricula == null || patrimonio == null)) {

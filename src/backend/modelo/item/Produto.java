@@ -52,4 +52,13 @@ public abstract class Produto {
         this.estaDisponivel = estaDisponivel;
     }
 
+    @Override
+    public String toString() {
+        return "Produto{" +
+                "tipo='" + tipo + '\'' +
+                ", nome='" + nome + '\'' +
+                ", patrimonio='" + patrimonio + '\'' +
+                ", estaDisponivel=" + estaDisponivel +
+                '}';
+    }
 }
