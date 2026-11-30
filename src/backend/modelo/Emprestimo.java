@@ -1,5 +1,6 @@
 package backend.modelo;
 
+import backend.exceções.DevolucaoInvalidaException;
 import backend.modelo.item.Produto;
 
 import java.time.LocalDate;
@@ -29,7 +30,7 @@ public class Emprestimo {
 
     public void setPessoa(Pessoa pessoa) {
         if (pessoa == null){
-            throw new IllegalArgumentException("O produto não pode ser nulo.");
+            throw new IllegalArgumentException("A pessoa não pode ser nula.");
         }
         this.pessoa = pessoa;
     }
@@ -46,17 +47,18 @@ public class Emprestimo {
         if (produto == null){
             throw new IllegalArgumentException("O produto não pode ser nulo.");
         }
+        if (!produto.EstaDisponivel()) {
+            throw new RuntimeException("O produto já foi emprestado.");
+        };
         this.produto = produto;
     }
 
     public void registrarDevolucao(LocalDate dataDevolucao) throws DevolucaoInvalidaException {
         if (this.foiDevolvido) {
             throw new DevolucaoInvalidaException("O empréstimo do item " + produto.getPatrimonio() + " já foi devolvido.");
-        }
-        if (dataDevolucao == null) {
+        }if (dataDevolucao == null) {
             throw new IllegalArgumentException("A data de devolução não pode ser nula.");
-        }
-        if (dataDevolucao.isBefore(ChronoLocalDate.from(this.diaEmprestado))) {
+        }if (dataDevolucao.isBefore(ChronoLocalDate.from(this.diaEmprestado))) {
             throw new IllegalArgumentException("A data de devolução não pode ser anterior à data do empréstimo.");
         }
 

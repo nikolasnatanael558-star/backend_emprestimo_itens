@@ -8,7 +8,6 @@ public abstract class Produto {
         this.nome = nome;
         this.patrimonio = patrimonio;
         this.estaDisponivel = true;
-
     }
 
     public Produto(String nome, String patrimonio, boolean estaDisponivel) {
@@ -44,7 +43,7 @@ public abstract class Produto {
         this.patrimonio = patrimonio;
     }
 
-    public boolean isEstaDisponivel() {
+    public boolean EstaDisponivel() {
         return estaDisponivel;
     }
 

@@ -27,14 +27,8 @@ public class ProdutoRepositorio implements ProdutosUso {
                     tipo = partes[0];
                     patrimonio = partes[1];
                     nome = partes[2];
-
-                    if (tipo.trim().toLowerCase().equals("notebook")){
-                        produtos.add(new Notebook(nome, patrimonio));
-                    } else if (tipo.trim().toLowerCase().equals("projetor")) {
-                        produtos.add(new Projetor(nome, patrimonio));
-                    } else if (tipo.trim().toLowerCase().equals("kit de componentes")) {
-                        produtos.add(new KitDeComponentes(nome, patrimonio));
-                    }
+                    produtos.add(instanciarClasse(tipo, patrimonio, nome));
+                    return produtos;
                 }
             }
         } catch (FileNotFoundException ex) {
@@ -46,14 +40,25 @@ public class ProdutoRepositorio implements ProdutosUso {
         return produtos;
     }
 
+    public Produto instanciarClasse(String tipo, String patrimonio, String nome){
+        if (tipo.trim().toLowerCase().equals("notebook")){
+            return new Notebook(nome, patrimonio);
+        } else if (tipo.trim().toLowerCase().equals("projetor")) {
+            return new Projetor(nome, patrimonio);
+        } else if (tipo.trim().toLowerCase().equals("kit de componentes")) {
+            return new KitDeComponentes(nome, patrimonio);
+        }
+        return null;
+    }
+
     @Override
-    public void cadastrarProduto(String tipo, String patrimonio, String nome) {
+    public Produto cadastrarProduto(String tipo, String patrimonio, String nome) {
         String leituraCaminhoAcervo = "Dados/acervo.csv";
         ArrayList<Produto> produtos = carregarAcervo();
         for (Produto p : produtos) {
             if (patrimonio.equals(p.getPatrimonio())) {
                 System.out.println("Valor Ja Existente.");
-                return;
+                return null;
             }
         }
         // Cadastro de produto
@@ -64,11 +69,12 @@ public class ProdutoRepositorio implements ProdutosUso {
         } catch (IOException e) {
             System.err.println("Erro ao escrever no arquivo: " + e.getMessage());
         }
+        return instanciarClasse(tipo, patrimonio, nome);
     }
     public Produto getProduto(String patrimonio){
         ArrayList<Produto> produtos = carregarAcervo();
         for (Produto p : produtos) {
-            if (p.getPatrimonio() != null && p.getPatrimonio().trim().equalsIgnoreCase(patrimonio.trim())) {
+            if (p.getPatrimonio() != null && p.getPatrimonio().trim().equals(patrimonio.trim())) {
                 return p;
             }
         }

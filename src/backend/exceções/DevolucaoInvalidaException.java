@@ -1,4 +1,4 @@
-package backend.modelo;
+package backend.exceções;
 
 public class DevolucaoInvalidaException extends Exception {
     public DevolucaoInvalidaException(String mensagem) {

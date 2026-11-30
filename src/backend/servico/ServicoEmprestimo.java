@@ -1,6 +1,6 @@
 package backend.servico;
 
-import backend.modelo.DevolucaoInvalidaException;
+import backend.exceções.DevolucaoInvalidaException;
 import backend.modelo.Emprestimo;
 import backend.modelo.item.Produto;
 import backend.modelo.Pessoa;
@@ -11,34 +11,23 @@ import backend.repositorio.ProdutosUso;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
 
 
 public class ServicoEmprestimo {
-    private ProdutosUso produtoRepositorio;
+    private ProdutoRepositorio produtoRepositorio;
     private PessoaRepositorio pessoaRepositorio;
-    private List<Emprestimo> emprestimos;
 
-    public ServicoEmprestimo(
-            ProdutosUso produtoRepositorio,
-            PessoaRepositorio pessoaRepositorio,
-            List<Emprestimo> emprestimos) {
-        this.produtoRepositorio = produtoRepositorio;
-        this.pessoaRepositorio = pessoaRepositorio;
-        this.emprestimos = emprestimos;
-    }
-
-
-    public Emprestimo criarEmprestimo(String nomePessoa, String matricula, String nomeProduto, String patrimonio) throws IOException {
+    public Emprestimo criarEmprestimo(String matricula, String patrimonio) throws IOException {
         pessoaRepositorio = new PessoaRepositorio();
         produtoRepositorio = new ProdutoRepositorio();
         Emprestimo emprestado;
 
-        if ((nomePessoa == null || matricula == null || patrimonio == null)) {
+        if ((matricula == null || patrimonio == null)) {
             return null;
         }
         Pessoa pessoa = pessoaRepositorio.getPessoa(matricula);
         Produto produto = produtoRepositorio.getProduto(patrimonio);
+        produto.marcarComoEmprestado();
         emprestado = new Emprestimo(pessoa,  produto);
         return emprestado;
     }

@@ -28,8 +28,8 @@ public class PessoaRepositorio {
                 if (linha.isEmpty() || linha.trim().startsWith("#")) continue;
                 String[] partes = linha.split(";");
                 if (partes.length != 2) continue;
-                nome = partes[0];
-                matricula = partes[1];
+                matricula = partes[0];
+                nome = partes[1];
                 pessoas.add(new Pessoa(nome, matricula));
             }
         } catch (FileNotFoundException ex) {
@@ -43,8 +43,7 @@ public class PessoaRepositorio {
     public Pessoa getPessoa(String matricula) throws IOException {
         ArrayList<Pessoa> pessoas = carregarPessoas();
         for (Pessoa p : pessoas) {
-            boolean mesmaMatricula = p.getMatricula().trim().equalsIgnoreCase(matricula.trim());
-            if (mesmaMatricula) {
+            if (p.getMatricula() != null && p.getMatricula().trim().equals(matricula.trim())) {
                 return p;
             }
         }
