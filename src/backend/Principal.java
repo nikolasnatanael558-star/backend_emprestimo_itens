@@ -17,7 +17,7 @@ public class Principal {
         Scanner sc = new Scanner(System.in);
         ProdutoRepositorio acervo = new ProdutoRepositorio();
         PessoaRepositorio pessoa = new PessoaRepositorio();
-        ServicoEmprestimo emprestimo = new ServicoEmprestimo(){};
+        ServicoEmprestimo emprestimo = null;
         ArrayList<Emprestimo> listaEmprestimos = new ArrayList<>();
 
         ArrayList<Produto> produtosCarregados = acervo.carregarAcervo();

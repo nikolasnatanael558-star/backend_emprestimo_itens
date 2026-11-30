@@ -12,7 +12,7 @@ public class ProdutoRepositorio implements ProdutosUso {
 
     public ArrayList<Produto> carregarAcervo() {
         ArrayList<Produto> produtos = new ArrayList<>();
-        String leituraCaminhoAcervo = "Dados/acervo - acervo.csv";
+        String leituraCaminhoAcervo = "Dados/acervo.csv";
         //leitura do csv
         String tipo;
         String patrimonio;

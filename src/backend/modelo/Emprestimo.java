@@ -15,17 +15,9 @@ public class Emprestimo {
         this.pessoa = pessoa;
         this.produto = produto;
         diaEmprestado = LocalDate.now();
-        produto.setEstaDisponivel(false);
+        produto.marcarComoEmprestado();
         this.dataPrevistaDeDevolucao = diaEmprestado.plusDays(produto.getTempoParaDevolucao());
     }
-
-    public void registrarDevolucao(){
-        diaDevolvido = LocalDate.now();
-        produto.setEstaDisponivel(true);
-        this.estaAberto = false;
-    }
-
-    public void pegarEmprestado(Pessoa pessoa, Produto produto){}
 
     public Pessoa getPessoa() {
         return pessoa;
@@ -37,7 +29,7 @@ public class Emprestimo {
 
     public void setPessoa(Pessoa pessoa) {
         if (pessoa == null){
-            System.out.println("Pessoa não pode ser nula");
+            throw new IllegalArgumentException("O produto não pode ser nulo.");
         }
         this.pessoa = pessoa;
     }
@@ -52,24 +44,20 @@ public class Emprestimo {
 
     public void setProduto(Produto produto) {
         if (produto == null){
-            System.out.println("Produto não pode ser nulo");
+            throw new IllegalArgumentException("O produto não pode ser nulo.");
         }
         this.produto = produto;
     }
 
-    public void concluirDevolucao(LocalDate dataDevolucao) throws DevolucaoInvalidaException {
+    public void registrarDevolucao(LocalDate dataDevolucao) throws DevolucaoInvalidaException {
         if (this.foiDevolvido) {
-            throw new DevolucaoInvalidaException(
-                    "O empréstimo do item " + produto.getPatrimonio() + " já foi devolvido."
-            );
+            throw new DevolucaoInvalidaException("O empréstimo do item " + produto.getPatrimonio() + " já foi devolvido.");
         }
         if (dataDevolucao == null) {
             throw new IllegalArgumentException("A data de devolução não pode ser nula.");
         }
         if (dataDevolucao.isBefore(ChronoLocalDate.from(this.diaEmprestado))) {
-            throw new IllegalArgumentException(
-                    "A data de devolução não pode ser anterior à data do empréstimo."
-            );
+            throw new IllegalArgumentException("A data de devolução não pode ser anterior à data do empréstimo.");
         }
 
         this.diaDevolvido = LocalDate.now();

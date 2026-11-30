@@ -40,8 +40,4 @@ public class Pessoa{
     public void setPegouEmprestado(boolean b){
         pegouEmprestado = true;
     }
-
-    public void setPagarMulta(double valorMulta){
-        this.valorMulta = valorMulta;
-    }
 }

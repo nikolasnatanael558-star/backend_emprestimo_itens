@@ -12,7 +12,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 
-public abstract class ServicoEmprestimo {
+public class ServicoEmprestimo implements servico {
     // baseado nos emprestimos
 
 
@@ -34,7 +34,7 @@ public abstract class ServicoEmprestimo {
         LocalDate data = LocalDate.now();
         for (Emprestimo e: listaEmprestimos){
             if (matricula.toLowerCase().trim().equals(e.getPessoa().getMatricula().toLowerCase().trim()));
-            e.concluirDevolucao(data);
+            e.registrarDevolucao(data);
             listaEmprestimos.remove(e);
         }
         return listaEmprestimos;
