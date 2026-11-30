@@ -1,13 +1,12 @@
-package backend.Entidades.Itens;
+package backend.modelo;
 
-import backend.Entidades.Pessoa;
+import backend.modelo.item.Produto;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.chrono.ChronoLocalDate;
 
 public class Emprestimo {
-    private LocalDateTime diaEmprestado, dataPrevistaDeDevolucao, diaDevolvido;
+    private LocalDate diaEmprestado, dataPrevistaDeDevolucao, diaDevolvido;
     private boolean estaAberto, foiDevolvido;
     private Pessoa pessoa;
     private Produto produto;
@@ -15,19 +14,14 @@ public class Emprestimo {
     public Emprestimo(Pessoa pessoa, Produto produto) {
         this.pessoa = pessoa;
         this.produto = produto;
-        diaEmprestado = LocalDateTime.now();
+        diaEmprestado = LocalDate.now();
         produto.setEstaDisponivel(false);
-    }
-
-    public void mostrarEmprestimo(){
-        System.out.println("------------------------");
-        System.out.println(pessoa.getNome()+" Pegou "+produto.getNome());
-        System.out.print("Dia emprestado: "+diaEmprestado+"Data de Devolução Prevista: "+getProduto().getTempoParaDevolucao());
+        this.dataPrevistaDeDevolucao = diaEmprestado.plusDays(produto.getTempoParaDevolucao());
     }
 
     public void registrarDevolucao(){
-        diaDevolvido = LocalDateTime.now();
-        produto.setEstaDisponivel(false);
+        diaDevolvido = LocalDate.now();
+        produto.setEstaDisponivel(true);
         this.estaAberto = false;
     }
 
@@ -37,7 +31,7 @@ public class Emprestimo {
         return pessoa;
     }
 
-    public LocalDateTime getDiaEmprestado() {
+    public LocalDate getDiaEmprestado() {
         return diaEmprestado;
     }
 
@@ -50,6 +44,10 @@ public class Emprestimo {
 
     public Produto getProduto() {
         return produto;
+    }
+
+    public LocalDate getDataPrevistaDeDevolucao() {
+        return dataPrevistaDeDevolucao;
     }
 
     public void setProduto(Produto produto) {
@@ -74,7 +72,7 @@ public class Emprestimo {
             );
         }
 
-        this.dataPrevistaDeDevolucao = diaDevolvido;
+        this.diaDevolvido = LocalDate.now();
         this.foiDevolvido = true;
         this.produto.marcarComoDisponivel();
     }

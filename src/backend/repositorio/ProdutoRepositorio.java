@@ -1,9 +1,9 @@
-package backend.repositório;
+package backend.repositorio;
 
-import backend.Entidades.Itens.KitDeComponentes;
-import backend.Entidades.Itens.Notebook;
-import backend.Entidades.Itens.Produto;
-import backend.Entidades.Itens.Projetor;
+import backend.modelo.item.KitDeComponentes;
+import backend.modelo.item.Notebook;
+import backend.modelo.item.Produto;
+import backend.modelo.item.Projetor;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -20,8 +20,8 @@ public class ProdutoRepositorio implements ProdutosUso {
         try (BufferedReader leituraBancoDadosAcervo = new BufferedReader(new FileReader(leituraCaminhoAcervo))) {
             String linha;
             while ((linha = leituraBancoDadosAcervo.readLine()) != null) {
-                linha.trim();
-                if (linha.isEmpty() || linha.trim().startsWith("#")) continue;
+                linha = linha.trim();
+                if (linha.isEmpty() || linha.startsWith("#")) continue;
                 String[] partes = linha.split(";");
                 if (partes.length >= 3) {
                     tipo = partes[0];
@@ -48,24 +48,23 @@ public class ProdutoRepositorio implements ProdutosUso {
 
     @Override
     public void cadastrarProduto(String tipo, String patrimonio, String nome) {
-        String leituraCaminhoAcervo = "Dados/acervo - acervo.csv";
+        String leituraCaminhoAcervo = "Dados/acervo.csv";
         ArrayList<Produto> produtos = carregarAcervo();
-        for (Produto p: produtos) {
-            if (patrimonio.equals(p.getPatrimonio())){
+        for (Produto p : produtos) {
+            if (patrimonio.equals(p.getPatrimonio())) {
                 System.out.println("Valor Ja Existente.");
+                return;
             }
         }
-
-        // Cadastro de emprestimo
+        // Cadastro de produto
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(leituraCaminhoAcervo, true))) {
-            String novoItem = nome.trim() + ";" + patrimonio.trim() + ";" + nome.trim();
+            String novoItem = tipo.trim() + ";" + patrimonio.trim() + ";" + nome.trim();
             bw.newLine(); // Pula a linha
             bw.write(novoItem);
         } catch (IOException e) {
             System.err.println("Erro ao escrever no arquivo: " + e.getMessage());
         }
     }
-
     public Produto getProduto(String patrimonio){
         ArrayList<Produto> produtos = carregarAcervo();
         for (Produto p : produtos) {

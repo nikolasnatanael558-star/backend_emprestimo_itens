@@ -1,7 +1,7 @@
-package backend.Entidades.Itens;
+package backend.modelo.item;
 
 public class Projetor extends Produto {
-    static int tempoDeValidade=2;
+    static int tempoParaDevolucao=2;
 
     public Projetor(String nome, String patrimonio) {
         super(nome, patrimonio);
@@ -14,6 +14,6 @@ public class Projetor extends Produto {
 
     @Override
     public long getTempoParaDevolucao() {
-        return 0;
+        return tempoParaDevolucao;
     }
 }

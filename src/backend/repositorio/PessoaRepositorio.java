@@ -1,7 +1,8 @@
-package backend.repositório;
+package backend.repositorio;
 
-import backend.Entidades.Itens.*;
-import backend.Entidades.Pessoa;
+import backend.modelo.Emprestimo;
+import backend.modelo.item.*;
+import backend.modelo.Pessoa;
 
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
@@ -39,12 +40,11 @@ public class PessoaRepositorio {
         return pessoas;
     }
 
-    public Pessoa getPessoa(String nome, String matricula) throws IOException {
+    public Pessoa getPessoa(String matricula) throws IOException {
         ArrayList<Pessoa> pessoas = carregarPessoas();
         for (Pessoa p : pessoas) {
-            boolean mesmoNome = p.getNome().trim().equalsIgnoreCase(nome.trim());
             boolean mesmaMatricula = p.getMatricula().trim().equalsIgnoreCase(matricula.trim());
-            if (mesmoNome && mesmaMatricula) {
+            if (mesmaMatricula) {
                 return p;
             }
         }

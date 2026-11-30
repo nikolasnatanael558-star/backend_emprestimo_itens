@@ -1,6 +1,6 @@
-package backend.repositório;
+package backend.repositorio;
 
-import backend.Entidades.Itens.Produto;
+import backend.modelo.item.Produto;
 
 import java.util.ArrayList;
 

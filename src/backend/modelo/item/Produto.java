@@ -1,6 +1,4 @@
-package backend.Entidades.Itens;
-
-import backend.Entidades.Pessoa;
+package backend.modelo.item;
 
 public abstract class Produto {
     private String tipo, nome, patrimonio;

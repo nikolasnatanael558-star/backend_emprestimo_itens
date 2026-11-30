@@ -1,17 +1,18 @@
-package backend.Applicacao;
+package backend;
 
-import backend.Entidades.Itens.*;
-import backend.Entidades.Pessoa;
-import backend.repositório.PessoaRepositorio;
-import backend.repositório.ProdutoRepositorio;
+import backend.modelo.DevolucaoInvalidaException;
+import backend.modelo.Emprestimo;
+import backend.modelo.item.*;
+import backend.modelo.Pessoa;
+import backend.repositorio.PessoaRepositorio;
+import backend.repositorio.ProdutoRepositorio;
 import backend.servico.ServicoEmprestimo;
 
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Controlador {
+public class Principal {
     static void main(String[] args) throws IOException, DevolucaoInvalidaException {
         Scanner sc = new Scanner(System.in);
         ProdutoRepositorio acervo = new ProdutoRepositorio();
@@ -38,8 +39,7 @@ public class Controlador {
 
             if (opcao == 1){
                 for (Produto p: produtosCarregados) {
-                    System.out.println("Tipo: "+p.getTipo()+" Patrimonio: "+p.getPatrimonio()+" Nome: "+ p.getNome());
-                    if (listaEmprestimos == null) continue;
+                    System.out.print("Tipo: "+p.getTipo()+" Patrimonio: "+p.getPatrimonio()+" Nome: "+ p.getNome());
                     System.out.println("Esta disponivel: "+p.isEstaDisponivel());
                 }
             } else if (opcao == 2) {
@@ -52,6 +52,7 @@ public class Controlador {
                 String nome = sc.nextLine();
 
                 acervo.cadastrarProduto(tipo, patrimonio, nome);
+                produtosCarregados = acervo.carregarAcervo();
             } else if (opcao == 3) {
                 sc.nextLine();
                 System.out.print("Nome da Pessoa: ");
@@ -66,6 +67,7 @@ public class Controlador {
                 String patrimonio = sc.nextLine();
 
                 listaEmprestimos.add(emprestimo.criarEmprestimo(nomePessoa, matricula, nomeProduto, patrimonio));
+                produtosCarregados = acervo.carregarAcervo();
             }
 
             if (opcao == 4){
@@ -85,7 +87,8 @@ public class Controlador {
             if (opcao == 5){
                 System.out.println("Produtos emprestados");
                 for (Emprestimo e: listaEmprestimos){
-                    System.out.println("Produto: "+e.getProduto().getNome()+" Emprestado para: "+e.getPessoa().getNome()+"No dia: "+e.getDiaEmprestado());
+                    System.out.println("Produto: "+e.getProduto().getNome()+" Emprestado para: "+e.getPessoa().getNome()+" No dia: "+e.getDiaEmprestado()+
+                            " Data De Devolução Prevista: "+e.getDataPrevistaDeDevolucao());
                 }
             }
         }

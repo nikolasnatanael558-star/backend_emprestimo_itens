@@ -1,6 +1,4 @@
-package backend.Entidades;
-
-import java.time.LocalDate;
+package backend.modelo;
 
 public class Pessoa{
     private String nome;
@@ -8,7 +6,7 @@ public class Pessoa{
     private boolean pegouEmprestado;
     private double valorMulta;
 
-    public Pessoa(String matricula, String nome) {
+    public Pessoa(String nome, String matricula) {
         this.nome = nome;
         this.matricula = matricula;
         this.pegouEmprestado = false;
