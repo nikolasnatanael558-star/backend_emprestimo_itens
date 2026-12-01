@@ -36,14 +36,9 @@ public class Principal {
                 byte opcao = sc.nextByte();
                 if (opcao == 1) {
                     for (Produto p : produtosCarregados) {
-                        System.out.print("Tipo: " + p.getTipo() + " Patrimonio: " + p.getPatrimonio() + " Nome: " + p.getNome());
-                        for (Emprestimo e: listaEmprestimos){
-                            if (e.getProduto() == p){
-                                System.out.println(" Está disponivel "+ false);
-                            }
+                        System.out.print("Tipo: " + p.getTipo() + " Patrimonio: " + p.getPatrimonio() + " Nome: " + p.getNome()+
+                        "\n");
                         }
-                        System.out.println(" Esta disponivel: " + true);
-                    }
                 } else if (opcao == 2) {
                     System.out.print("Tipo: ");
                     String tipo = sc.next();
@@ -66,8 +61,9 @@ public class Principal {
                     System.out.println("Patrimonio: ");
                     //String patrimonio = sc.nextLine();
                     String patrimonio = "PAT-1001";
+                    Emprestimo emprestimoCriado= emprestimo.criarEmprestimo(matricula, patrimonio);
 
-                    listaEmprestimos.add(emprestimo.criarEmprestimo(matricula, patrimonio));
+                    listaEmprestimos.add(emprestimoCriado);
 
                 }
 

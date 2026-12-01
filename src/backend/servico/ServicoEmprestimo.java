@@ -9,6 +9,7 @@ import backend.repositorio.ProdutoRepositorio;
 import backend.repositorio.ProdutosUso;
 
 import java.io.IOException;
+import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -27,7 +28,7 @@ public class ServicoEmprestimo {
         }
         Pessoa pessoa = pessoaRepositorio.getPessoa(matricula);
         Produto produto = produtoRepositorio.getProduto(patrimonio);
-        produto.marcarComoEmprestado();
+        produto.setEstaDisponivel(false);
         emprestado = new Emprestimo(pessoa,  produto);
         return emprestado;
     }

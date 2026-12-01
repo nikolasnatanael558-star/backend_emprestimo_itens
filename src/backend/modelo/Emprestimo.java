@@ -47,7 +47,7 @@ public class Emprestimo {
         if (produto == null){
             throw new IllegalArgumentException("O produto não pode ser nulo.");
         }
-        if (!produto.EstaDisponivel()) {
+        if (!produto.getEstaDisponivel()) {
             throw new RuntimeException("O produto já foi emprestado.");
         };
         this.produto = produto;

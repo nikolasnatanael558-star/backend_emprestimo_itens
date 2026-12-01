@@ -43,7 +43,7 @@ public abstract class Produto {
         this.patrimonio = patrimonio;
     }
 
-    public boolean EstaDisponivel() {
+    public boolean getEstaDisponivel() {
         return estaDisponivel;
     }
 

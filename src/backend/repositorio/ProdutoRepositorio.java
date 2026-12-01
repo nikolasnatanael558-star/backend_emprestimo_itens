@@ -7,6 +7,7 @@ import backend.modelo.item.Projetor;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class ProdutoRepositorio implements ProdutosUso {
 
@@ -28,12 +29,10 @@ public class ProdutoRepositorio implements ProdutosUso {
                     patrimonio = partes[1];
                     nome = partes[2];
                     produtos.add(instanciarClasse(tipo, patrimonio, nome));
-                    return produtos;
                 }
             }
         } catch (FileNotFoundException ex) {
             throw new RuntimeException(ex);
-
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -67,17 +66,18 @@ public class ProdutoRepositorio implements ProdutosUso {
             bw.newLine(); // Pula a linha
             bw.write(novoItem);
         } catch (IOException e) {
-            System.err.println("Erro ao escrever no arquivo: " + e.getMessage());
+            System.out.println("Erro ao escrever no arquivo: " + e.getMessage());
         }
         return instanciarClasse(tipo, patrimonio, nome);
     }
     public Produto getProduto(String patrimonio){
         ArrayList<Produto> produtos = carregarAcervo();
         for (Produto p : produtos) {
-            if (p.getPatrimonio() != null && p.getPatrimonio().trim().equals(patrimonio.trim())) {
+            if (p.getPatrimonio() != null && !p.getPatrimonio().toLowerCase().trim().equals(patrimonio.trim().toLowerCase())) {
                 return p;
             }
         }
         return null;
     }
+
 }
